@@ -1,29 +1,41 @@
-# Museum portfolio: agent handoff
+# The Museum
 
-A portfolio shown as a walkable 3D museum. These files hold everything agents need; they do not need to open the reference website.
+A portfolio you walk through as a 3D gallery. Scroll or swipe to walk, move the cursor to look around, and click a piece to fly up to it.
 
-## How to use
-1. Put this folder in the root of an empty project.
-2. Read `SETUP.md`, then give your agent `prompts/00-tooling.md`. When its checks pass, move to the next number.
-3. Run one prompt per agent session. Each prompt says which files to read.
-4. `AGENTS.md` holds the standing rules. For Claude Code, copy it to `CLAUDE.md`.
+**[Walk in](https://museum-sigma-five.vercel.app)**
 
-## Order
-| Prompt | Builds | Needs |
-| --- | --- | --- |
-| 00-tooling | Spec Kit and skills | nothing |
-| 01-setup | Project, data file, layout maths | nothing |
-| 01b-guardrails | Checks, hook, CI | 01 |
-| 02-room | Room, paintings, labels | 01 |
-| 03-walk-and-look | Scroll, swipe, keys, cursor look | 02 |
-| 04-click-and-return | Fly to painting, panel, back | 03 |
-| 05-intro-and-loading | Loading ring, zoom-in intro, phone hint | 03 |
-| 06-pages-and-fallback | Grid view, contact | 01 (can run after 02) |
-| 07-blender-lighting | Pre-rendered lighting | 02 working |
-| 08-qa-and-deploy | Testing, performance, Vercel | all |
+![Walking through the museum](docs/preview.webp)
 
-## Things you do yourself
-- Install Node.js 20 or newer.
-- For prompt 07, install Blender 4.2 LTS or newer (free, blender.org).
-- Create a free Vercel account and a free form service account (Web3Forms or Formspree).
-- Collect the images and texts.
+## What it does
+
+- Hangs every work from one data file, `content/works.json`, and lays the room out to fit.
+- Flies to a piece when you click it, and brings you back to where you stood.
+- Uses lighting rendered ahead of time in Blender, so the room stays light to run.
+- Falls back to a flat grid for reduced motion, or when the device can't draw 3D.
+
+## Built with
+
+Next.js, React, TypeScript, Three.js with React Three Fiber, and Blender.
+
+## Run it
+
+You need Node.js 20 or newer.
+
+```bash
+npm ci
+npm run dev
+```
+
+`npm run verify` runs the type check, lint, tests and build together.
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `content/works.json` | The works on the walls |
+| `src/features/gallery/scene/` | The room, paintings, lights and camera |
+| `src/features/gallery/logic/` | Layout and motion maths, with tests |
+| `src/features/gallery/grid/` | The flat grid |
+| `docs/` | Product notes, architecture and every animation |
+
+The step-by-step prompts used to build it with AI agents are in [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md).
